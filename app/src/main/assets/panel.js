@@ -72,6 +72,8 @@ function renderHeads(x){
     box.appendChild(chip);
   }
 }
+/* Android keeps a foreground service running; the iPadOS app can only monitor while it is open. */
+function backgroundMonitoring(){return !native||typeof native.backgroundMonitoring!=="function"||native.backgroundMonitoring();}
 function setConnection(kind,text,message,level=""){
   $("connection").className="connection "+kind;
   $("connectionText").textContent=text;
@@ -120,7 +122,7 @@ function display(raw,sampledAt=Date.now()){
   renderSlots(x.slots);if(mode==="demo")addPoint(x);drawChart();
   if(mode==="demo")setConnection("demo",L.t("Simulación"),L.t("Demostración: datos ficticios. El monitor real sigue separado y no usa estos datos."),"warning");
   else if(x.state==="error"||(x.error&&!["0","0000","E0000"].includes(x.error)))setConnection("online",L.t("Conectada"),L.t("Aviso de la impresora: ")+(x.error||L.t("estado de error"))+L.t(". Consulta su pantalla."),"error");
-  else setConnection("online",L.t("Conectada"),L.t("Monitorización local · activa en segundo plano"));
+  else setConnection("online",L.t("Conectada"),backgroundMonitoring()?L.t("Monitorización local · activa en segundo plano"):L.t("Monitorización local · mientras la app está abierta"));
   if(typeof refreshInstruments==="function")refreshInstruments(raw,x,sampledAt);
 }
 function drawChart(){

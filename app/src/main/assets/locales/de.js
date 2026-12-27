@@ -390,6 +390,7 @@ AD5XLocales.de={
   "Gramos previstos": "Geplante Gramm",
   "Gramos previstos IFS ": "Geplante Gramm IFS ",
   "Según la última estimación de la impresora": "Laut letzter Druckerschätzung",
-  "En pausa · sin hora de fin": "Pausiert · Ende unbekannt"
+  "En pausa · sin hora de fin": "Pausiert · Ende unbekannt",
+  "Monitorización local · mientras la app está abierta": "Lokale Überwachung · solange die App geöffnet ist"
 };
 if(typeof module!=="undefined")module.exports=AD5XLocales.de;

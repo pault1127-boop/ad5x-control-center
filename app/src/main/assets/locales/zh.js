@@ -390,6 +390,7 @@ AD5XLocales.zh={
   "Gramos previstos": "预计克数",
   "Gramos previstos IFS ": "预计克数 IFS ",
   "Según la última estimación de la impresora": "根据打印机的最新估算",
-  "En pausa · sin hora de fin": "已暂停 · 暂无完成时间"
+  "En pausa · sin hora de fin": "已暂停 · 暂无完成时间",
+  "Monitorización local · mientras la app está abierta": "本地监控 · 应用打开时"
 };
 if(typeof module!=="undefined")module.exports=AD5XLocales.zh;

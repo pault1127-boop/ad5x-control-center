@@ -390,6 +390,7 @@ AD5XLocales.nl={
   "Gramos previstos": "Geplande grammen",
   "Gramos previstos IFS ": "Geplande grammen IFS ",
   "Según la última estimación de la impresora": "Laatste printerschatting",
-  "En pausa · sin hora de fin": "Gepauzeerd · einde onbekend"
+  "En pausa · sin hora de fin": "Gepauzeerd · einde onbekend",
+  "Monitorización local · mientras la app está abierta": "Lokale monitor · zolang de app open is"
 };
 if(typeof module!=="undefined")module.exports=AD5XLocales.nl;

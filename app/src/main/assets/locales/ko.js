@@ -390,6 +390,7 @@ AD5XLocales.ko={
   "Gramos previstos": "예상량(g)",
   "Gramos previstos IFS ": "예상량(g) IFS ",
   "Según la última estimación de la impresora": "프린터 최근 예상값",
-  "En pausa · sin hora de fin": "일시 정지 · 종료 시각 미상"
+  "En pausa · sin hora de fin": "일시 정지 · 종료 시각 미상",
+  "Monitorización local · mientras la app está abierta": "로컬 모니터 · 앱이 열려 있는 동안"
 };
 if(typeof module!=="undefined")module.exports=AD5XLocales.ko;

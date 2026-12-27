@@ -390,6 +390,7 @@ AD5XLocales.en={
   "Gramos previstos": "Planned grams",
   "Gramos previstos IFS ": "Planned grams IFS ",
   "Según la última estimación de la impresora": "From the latest printer estimate",
-  "En pausa · sin hora de fin": "Paused · no finish time"
+  "En pausa · sin hora de fin": "Paused · no finish time",
+  "Monitorización local · mientras la app está abierta": "Local monitor · while the app is open"
 };
 if(typeof module!=="undefined")module.exports=AD5XLocales.en;

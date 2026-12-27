@@ -42,8 +42,15 @@ final class Panel {
         getConfig: s('getConfig'), saveConfig: s('saveConfig'), forgetConfig: v('forgetConfig'),
         getSnapshot: s('getSnapshot'), getWorkshop: s('getWorkshop'), saveWorkshop: s('saveWorkshop'),
         observedSeconds: n('observedSeconds'), requestCamera: b('requestCamera'), openCamera: v('openCamera'),
-        getJobHistory: s('getJobHistory'), sendControl: s('sendControl'), setMonitoring: v('setMonitoring')
+        getJobHistory: s('getJobHistory'), sendControl: s('sendControl'), setMonitoring: v('setMonitoring'),
+        backgroundMonitoring: function(){ return false; }
       };
+      // a dashboard, not a document: no text selection or callouts on long press, except in form fields
+      document.addEventListener('DOMContentLoaded', function(){
+        var st = document.createElement('style');
+        st.textContent = 'body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select{-webkit-user-select:text;user-select:text}';
+        document.head.appendChild(st);
+      });
     })();
     """
 

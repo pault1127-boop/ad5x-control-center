@@ -26,6 +26,7 @@ function renderUpdateState(){
   $("checkNow").disabled=!supported||updateState.busy===true||updateState.retryAllowed===false;
   $("openReleases").disabled=!supported;
   const available=updateState.status==="available"&&typeof updateState.tag==="string"&&/^v\d+\.\d+\.\d+(?:-ce\.\d+)?$/.test(updateState.tag);
+  $("updatesButton").hidden=!supported;
   $("updatesButton").textContent=available&&updateState.enabled?I18n.t("Actualización disponible"):I18n.t("Actualizaciones");
   $("updatesButton").classList.toggle("available",available&&updateState.enabled===true);
   let title=I18n.t("No se han buscado actualizaciones."),level="";
