@@ -65,3 +65,10 @@ console.log("Pruebas de botones y bloqueos según estado: OK");
   assert.equal(commandAllowed("COOL",{status:"ready",nozzleCnt:4}),true);
   console.log("Pruebas de varios cabezales (Creator 5 Pro): OK");
 }
+{
+  assert.equal(normalize({status:"ready",model:"Creator 5 Pro"}).model,"Creator 5 Pro");
+  assert.equal(normalize({status:"ready",model:"Flashforge AD5X"}).model,"AD5X");
+  assert.equal(normalize({status:"ready",model:"<img src=x>"}).model,"img srcx");
+  assert.equal(normalize({status:"ready"}).model,"");
+  console.log("Pruebas del nombre del modelo: OK");
+}

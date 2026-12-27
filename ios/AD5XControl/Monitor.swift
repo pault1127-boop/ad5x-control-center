@@ -175,11 +175,20 @@ final class Monitor {
     }
 
     // MARK: alerts
+    /// The printer's own model name ("Creator 5 Pro"), so alerts are titled after the printer in use.
+    private var latestModel: String? {
+        guard var m = latest?["model"] as? String else { return nil }
+        if m.lowercased().hasPrefix("flashforge") { m = String(m.dropFirst(10)) }
+        m = String(m.filter { $0.isLetter || $0.isNumber || " .+-".contains($0) }.prefix(28)).trimmingCharacters(in: .whitespaces)
+        return m.isEmpty ? nil : m
+    }
     private func notify(_ a: JobTracker.Alert) {
         let lang = Store.string("uiLanguage", Languages.detect())
         func tr(_ es: String, _ en: String, _ zh: String) -> String { lang == "zh" ? zh : lang == "es" ? es : Languages.notification(lang, en) }
         let c = UNMutableNotificationContent()
-        c.title = tr(a.title, a.titleEn, a.titleZh); c.body = tr(a.message, a.messageEn, a.messageZh); c.sound = .default
+        var title = tr(a.title, a.titleEn, a.titleZh)
+        if let model = latestModel, title.hasPrefix("AD5X · ") { title = model + " · " + title.dropFirst(7) }
+        c.title = title; c.body = tr(a.message, a.messageEn, a.messageZh); c.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil))
     }
 }
